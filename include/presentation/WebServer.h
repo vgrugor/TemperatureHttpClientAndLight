@@ -5,16 +5,22 @@
     #include <ESPAsyncWebServer.h>
     #include "infrastructure/web/WebSocket.h"
     #include "infrastructure/fs/FileSystem.h"
+    #include "presentation/api/LightApiController.h"
 
     class WebServer {
         private:
             AsyncWebServer server;
             WebSocket& webSocket;
             FileSystem& fileSystem;
+            LightApiController& lightApiController;
             void handleRoot(AsyncWebServerRequest* request);
 
         public:
-            WebServer(WebSocket& webSocket, FileSystem& fileSystem);
+            WebServer(
+                WebSocket& webSocket,
+                FileSystem& fileSystem,
+                LightApiController& lightApiController
+            );
             void begin();
             void handleClient();
     };

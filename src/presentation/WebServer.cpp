@@ -2,14 +2,19 @@
 
 WebServer::WebServer(
     WebSocket& webSocket, 
-    FileSystem& fileSystem   
+    FileSystem& fileSystem,
+    LightApiController& lightApiController
 ) : server(80), 
     webSocket(webSocket), 
-    fileSystem(fileSystem) 
+    fileSystem(fileSystem),
+    lightApiController(lightApiController)
 {}
 
 void WebServer::begin() {
     server.addHandler(webSocket.getWebSocketObject());
+
+    // Before serveStatic so /api/* never falls through to the filesystem.
+    lightApiController.registerRoutes(server);
 
     server.serveStatic("/", LittleFS, "/");
 

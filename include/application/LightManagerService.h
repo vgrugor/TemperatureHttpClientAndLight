@@ -23,6 +23,8 @@
             void changeFrontLedMatrixLevel(int level);
             void changeMiddleLedMatrixLevel(int level);
             void changeBackLedMatrixLevel(int level);
+            void cancelTimer();
+            bool getTimerRemainingMs(uint32_t& remainingMs) const;
     };
 
 #endif // LIGHT_MANAGER_SERVICE_H

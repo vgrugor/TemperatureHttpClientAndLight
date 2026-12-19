@@ -19,6 +19,7 @@
 #include "infrastructure/fs/FileSystem.h"
 #include "infrastructure/web/WebSocket.h"
 #include "presentation/WebServer.h"
+#include "presentation/api/LightApiController.h"
 #include "application/WsMessageHandler.h"
 #include "application/WsDataTransformer.h"
 #include "application/scheduler/TaskIds.h"
@@ -41,7 +42,8 @@ WsDataTransformer wsDataTransformer(frontRegulator, middleRegulator, backRegulat
 LightManagerService lightManagerService(frontRegulator, middleRegulator, backRegulator, scheduler);
 WsMessageHandler wsMessageHandler(lightManagerService);
 WebSocket webSocket(wsMessageHandler, wsDataTransformer);
-WebServer webServer(webSocket, fileSystem);
+LightApiController lightApiController(lightManagerService, wsDataTransformer, webSocket);
+WebServer webServer(webSocket, fileSystem, lightApiController);
 
 ExternalLedActuator externalLedActuator(GREEN_LED_PIN);
 BuzzerActuator buzzerActuator(BUZZER_PIN);

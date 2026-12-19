@@ -58,6 +58,16 @@ void LightManagerService::changeBackLedMatrixLevel(int level) {
     this->backRegulator.setLevel(mappedLevel);
 }
 
+void LightManagerService::cancelTimer() {
+    this->scheduler.removeTask(TaskIds::LIGHT_DISABLE_TASK);
+
+    SettingsStorage::getInstance().setTimerMinute(0);
+}
+
+bool LightManagerService::getTimerRemainingMs(uint32_t& remainingMs) const {
+    return this->scheduler.getRemainingMs(TaskIds::LIGHT_DISABLE_TASK, remainingMs);
+}
+
 int LightManagerService::mapLevel(int level) {
     if (level > 100) {
         level = 100;
